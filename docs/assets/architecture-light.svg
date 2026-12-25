@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 510" width="920" height="510" role="img" aria-label="omp-skill-mcp-router architecture diagram (light theme)">
+  <defs>
+    <style>
+      .bg { fill: #f6f8fa; }
+      .card { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.5; rx: 10; }
+      .card-entry { fill: #eff6ff; stroke: #0969da; stroke-width: 1.8; rx: 12; }
+      .card-core { fill: #f0fdf4; stroke: #1a7f37; stroke-width: 1.4; rx: 10; }
+      .card-audit { fill: #faf5ff; stroke: #8250df; stroke-width: 1.4; rx: 10; }
+      .card-judge { fill: #f5f0ff; stroke: #8250df; stroke-width: 1.6; rx: 10; }
+      .title { font: 600 14px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; fill: #1f2328; }
+      .file { font: 500 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #0969da; }
+      .sub { font: 400 11px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; fill: #57606a; }
+      .label { font: 500 10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #57606a; }
+      .badge { font: 700 9.5px system-ui, -apple-system, sans-serif; letter-spacing: 0.08em; fill: #0969da; }
+      .wire { fill: none; stroke: #d0d7de; stroke-width: 1.8; }
+      .wire-static { fill: none; stroke: #8c959f; stroke-width: 1.5; stroke-dasharray: 4 4; }
+      .flow-blue { fill: none; stroke: #0969da; stroke-width: 2; stroke-dasharray: 6 10; animation: flow 1.6s linear infinite; }
+      .flow-green { fill: none; stroke: #1a7f37; stroke-width: 2; stroke-dasharray: 6 10; animation: flow 1.6s linear infinite; }
+      .flow-purple { fill: none; stroke: #8250df; stroke-width: 2; stroke-dasharray: 6 10; animation: flow 1.6s linear infinite; }
+      .pulse-1 { animation: glowBlue 6s ease-in-out infinite 0s; }
+      .pulse-2 { animation: glowBlue 6s ease-in-out infinite 1.2s; }
+      .pulse-3 { animation: glowGreen 6s ease-in-out infinite 2.4s; }
+      .pulse-4 { animation: glowPurple 6s ease-in-out infinite 3.6s; }
+      .pulse-5 { animation: glowPurple 6s ease-in-out infinite 4.8s; }
+      @keyframes flow {
+        from { stroke-dashoffset: 32; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes glowBlue {
+        0%, 100% { stroke-opacity: 0.7; }
+        25% { stroke-opacity: 1; filter: drop-shadow(0 0 5px rgba(9,105,218,0.35)); }
+      }
+      @keyframes glowGreen {
+        0%, 100% { stroke-opacity: 0.7; }
+        25% { stroke-opacity: 1; filter: drop-shadow(0 0 5px rgba(26,127,55,0.35)); }
+      }
+      @keyframes glowPurple {
+        0%, 100% { stroke-opacity: 0.7; }
+        25% { stroke-opacity: 1; filter: drop-shadow(0 0 5px rgba(130,80,223,0.35)); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-blue, .flow-green, .flow-purple, .pulse-1, .pulse-2, .pulse-3, .pulse-4, .pulse-5 { animation: none; }
+      }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0969da"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1a7f37"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8250df"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6e7781"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="920" height="510" rx="14"/>
+
+  <!-- Wires -->
+  <path class="wire-static" d="M 145 88 L 145 192 L 242 192" marker-end="url(#arr-muted)"/>
+  <text class="label" x="55" y="138">loaded once at activation</text>
+
+  <path class="wire" d="M 420 88 L 420 144"/>
+  <path class="flow-blue" d="M 420 88 L 420 144" marker-end="url(#arr-blue)"/>
+  <text class="label" x="302" y="120">before_agent_start</text>
+
+  <path class="wire" d="M 500 148 L 500 92"/>
+  <path class="flow-green" d="M 500 148 L 500 92" marker-end="url(#arr-green)"/>
+  <text class="label" x="510" y="120">skill-router-hint (display: false)</text>
+
+  <path class="wire" d="M 775 88 L 775 192 L 678 192"/>
+  <path class="flow-blue" d="M 775 88 L 775 192 L 678 192" marker-end="url(#arr-blue)"/>
+  <text class="label" x="708" y="138">read per turn</text>
+
+  <path class="wire" d="M 340 236 L 340 268 L 155 268 L 155 298"/>
+  <path class="flow-green" d="M 340 236 L 340 268 L 155 268 L 155 298" marker-end="url(#arr-green)"/>
+  <text class="label" x="172" y="261">filter &amp; select</text>
+
+  <path class="wire" d="M 460 236 L 460 298"/>
+  <path class="flow-blue" d="M 460 236 L 460 298" marker-end="url(#arr-blue)"/>
+  <text class="label" x="470" y="274">plan &amp; run batches</text>
+
+  <path class="wire" d="M 580 236 L 580 268 L 765 268 L 765 298"/>
+  <path class="flow-purple" d="M 580 236 L 580 268 L 765 268 L 765 298" marker-end="url(#arr-purple)"/>
+  <text class="label" x="625" y="261">metadata events</text>
+
+  <path class="wire" d="M 460 386 L 460 428"/>
+  <path class="flow-purple" d="M 460 386 L 460 428" marker-end="url(#arr-purple)"/>
+  <text class="label" x="470" y="412">submits batches / scores</text>
+
+  <!-- Top Row Nodes -->
+  <g>
+    <rect class="card" x="30" y="22" width="230" height="66"/>
+    <text class="title" x="46" y="46">Router Configuration</text>
+    <text class="file" x="46" y="64">src/config.ts</text>
+    <text class="sub" x="46" y="79">skill-router.json (safe defaults)</text>
+  </g>
+
+  <g>
+    <rect class="card pulse-1" x="345" y="22" width="230" height="66"/>
+    <text class="title" x="361" y="46">User Prompt → OMP Agent</text>
+    <text class="file" x="361" y="64">Oh My Pi (OMP 19.8.14)</text>
+    <text class="sub" x="361" y="79">never mounts or rewrites prompt</text>
+  </g>
+
+  <g>
+    <rect class="card" x="660" y="22" width="230" height="66"/>
+    <text class="title" x="676" y="46">Skills &amp; Opt-in MCP Catalog</text>
+    <text class="file" x="676" y="64">ctx.skills + skill-router-mcp.json</text>
+    <text class="sub" x="676" y="79">never reads credential mcp.json</text>
+  </g>
+
+  <!-- Middle Node: OMP Adapter -->
+  <g>
+    <rect class="card-entry pulse-2" x="250" y="148" width="420" height="88"/>
+    <text class="badge" x="268" y="168">OMP-ONLY ADAPTER</text>
+    <text class="title" x="268" y="188">OMP Turn Adapter</text>
+    <text class="file" x="405" y="188">src/index.ts</text>
+    <text class="sub" x="268" y="207">1. Mask secrets &amp; enforce bounds   2. Exclude active/denied MCP</text>
+    <text class="sub" x="268" y="223">3. Emit at most one hidden hint    4. /skill-router slash commands</text>
+  </g>
+
+  <!-- Bottom Row: Harness-Agnostic Core -->
+  <g>
+    <rect class="card-core pulse-3" x="30" y="302" width="250" height="84"/>
+    <text class="title" x="46" y="326">Routing &amp; Session State</text>
+    <text class="file" x="46" y="344">src/router.ts</text>
+    <text class="sub" x="46" y="362">coreSkills, compaction, threshold,</text>
+    <text class="sub" x="46" y="376">hint formatting (pure logic)</text>
+  </g>
+
+  <g>
+    <rect class="card-core pulse-3" x="335" y="302" width="250" height="84"/>
+    <text class="title" x="351" y="326">Batching &amp; Estimator</text>
+    <text class="file" x="351" y="344">src/batching.ts · src/estimate.ts</text>
+    <text class="sub" x="351" y="362">shared deadline, concurrency cap,</text>
+    <text class="sub" x="351" y="376">local UTF-8 token heuristic</text>
+  </g>
+
+  <g>
+    <rect class="card-audit pulse-5" x="640" y="302" width="250" height="84"/>
+    <text class="title" x="656" y="326">Hardened Audit Log</text>
+    <text class="file" x="656" y="344">src/audit.ts</text>
+    <text class="sub" x="656" y="362">0o600 O_NOFOLLOW JSONL,</text>
+    <text class="sub" x="656" y="376">counts &amp; usage only (no raw text)</text>
+  </g>
+
+  <!-- Bottom-most: OMP Judge -->
+  <g>
+    <rect class="card-judge pulse-4" x="315" y="432" width="290" height="54"/>
+    <text class="title" x="333" y="455">OMP Judge Role</text>
+    <text class="file" x="454" y="455">resolveJudge()</text>
+    <text class="sub" x="333" y="473">shared cache · usage journal · e.g. typesafe/jev-1.16</text>
+  </g>
+</svg>

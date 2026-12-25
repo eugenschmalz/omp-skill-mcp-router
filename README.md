@@ -74,21 +74,11 @@ Start a fresh OMP process and run `/skill-router status`. Opening an empty sessi
 
 ## Architecture
 
-```text
-ordinary user prompt
-        |
-before_agent_start (OMP adapter: src/index.ts)
-        |
-discovered skills + opt-in MCP catalog
-        | core eligibility, denied servers, masking, description bounds
-planBatches -> evaluateBatches -> OMP judge role
-        | shared deadline and bounded concurrency
-threshold selection -> filter already-visible MCP matches
-        |
-agent-only skill-router-hint (at most one per attempt)
-        |
-metadata-only router audit events
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/architecture-light.svg">
+  <img alt="omp-skill-mcp-router architecture diagram" src="docs/assets/architecture-light.svg" width="100%">
+</picture>
 
 Subagents, non-prompt events, blank prompts, slash commands, expanded `<skill ...` prompts and router-off mode skip judging. Eligible skills may be suggested again on later turns: follow instructions already in context or read the skill first. See [architecture](docs/architecture.md) for hooks and observability.
 

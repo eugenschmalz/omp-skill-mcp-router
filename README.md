@@ -1,5 +1,9 @@
 # omp-skill-mcp-router
 
+[![Oh My Pi (OMP) Smart Skill and MCP Router interactive architecture diagram](docs/assets/omp-skill-mcp-router-oh-my-pi-architecture.png "Oh My Pi (OMP) Smart Skill & MCP Router — interactive architecture diagram")](https://gitdiagram.com/eugenschmalz/omp-skill-mcp-router?utm_source=readme&utm_medium=picture)
+
+[Open interactive architecture diagram for Oh My Pi (OMP) Skill & MCP Router →](https://gitdiagram.com/eugenschmalz/omp-skill-mcp-router?utm_source=readme&utm_medium=picture)
+
 A token-saving **Smart Skill & MCP Router** for Oh My Pi (OMP), verified on OMP **19.8.14**. Classic Pi is not supported by this adapter.
 
 Keep your advertised skill list small and your rarely used MCP servers unmounted. Before ordinary user turns, the router asks OMP's configured `judge` role which discovered skills and opt-in MCP servers are relevant, then returns a short agent-only hint. Savings depend on your OMP configuration and judge overhead; the router does not itself hide skill entries or tool schemas.

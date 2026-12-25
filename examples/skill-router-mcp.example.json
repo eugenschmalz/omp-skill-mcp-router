@@ -1,0 +1,14 @@
+[
+  {
+    "name": "github",
+    "description": "Use when the user asks about GitHub issues, pull requests, code review comments, releases, or CI workflow runs. Not for local git commands such as commit, diff, or rebase."
+  },
+  {
+    "name": "postgres",
+    "description": "Use when the user asks to inspect database schemas, explain query plans, or run read-only SQL against a PostgreSQL database. Not for SQLite files or schema migrations."
+  },
+  {
+    "name": "browser-automation",
+    "description": "Use when the user needs to interact with a live web page: clicking, filling forms, taking screenshots, or testing a web UI end to end. Not for fetching static page content."
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "coreSkills": [],
+  "threshold": 0.7,
+  "timeoutMs": 2500,
+  "concurrency": 3,
+  "maxDescriptionChars": 2000,
+  "mcpCatalogFile": "skill-router-mcp.json"
+}

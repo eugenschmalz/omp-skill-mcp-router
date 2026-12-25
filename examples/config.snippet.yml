@@ -1,0 +1,9 @@
+# Merge into ~/.omp/agent/config.yml; preserve existing entries.
+# Replace the extension path with the absolute path to this checkout.
+extensions:
+  - /path/to/omp-skill-mcp-router/src/index.ts
+
+modelRoles:
+  # Verified OMP 19.8.14 judge example (configure credentials through OMP, never here).
+  # You may substitute any OMP-supported judge model approved for masked request text.
+  judge: openrouter/typesafe/jev-1.16

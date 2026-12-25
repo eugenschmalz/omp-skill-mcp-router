@@ -1,0 +1,9 @@
+{
+  "name": "omp-skill-mcp-router",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "scripts": { "test": "bun test", "typecheck": "tsc --noEmit" },
+  "engines": { "bun": ">=1.2.0" },
+  "devDependencies": { "typescript": "^5.9.3" }
+}

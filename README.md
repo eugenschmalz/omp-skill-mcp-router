@@ -125,6 +125,12 @@ See [SECURITY.md](SECURITY.md). Router auditing does not control OMP or provider
 
 `src/index.ts` is the OMP-only adapter: hooks, judge integration, catalog loading and slash commands. `router.ts`, `batching.ts`, `estimate.ts`, `audit.ts` and `config.ts` form the harness-agnostic core with no OMP imports. Routing and estimation are pure logic; audit/config modules use filesystem APIs. Another harness needs its own adapter, not an unchanged OMP entry point.
 
+## Portability & Adapting to Other Agents
+
+- **Current host support:** `src/index.ts` targets OMP (`19.8.14` `ExtensionAPI`); Classic Pi is not supported by this entry point.
+- **Reusable core (0 OMP imports):** `src/router.ts`, `src/batching.ts`, `src/estimate.ts`, `src/audit.ts`, and `src/config.ts` can be imported directly into another TypeScript/JavaScript runtime.
+- **Adapting to Claude Code, Codex CLI, OpenCode, Cursor, or Gemini CLI:** Write a thin host adapter replacing `src/index.ts` to feed user prompts, assistant excerpts, and candidate catalogs into the core router, wire your judge model call, and surface the returned skill/MCP hints through the target harness's hook or middleware API.
+
 ## Development
 
 With Bun and TypeScript available:
